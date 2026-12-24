@@ -4,12 +4,13 @@ module.exports = function (io){
   // Check and update rooms every 60 seconds -----------------------------------
     io.of('/').on('connection', function(socket) {
       if (!isRunning) {
-        (function callEWS(){
-          var ews = require('./ews/rooms.js');
+        (function callZimbra(){
+          var zimbra = require('./zimbra/rooms.js');
 
-        	ews(function(err, result) {
+        	zimbra(function(err, result) {
+            if (err) console.log(err);
+
             if (result) {
-              if (err) return console.log(err);
               // send data to page
               io.of('/').emit('updatedRooms', result);
             }
@@ -17,7 +18,7 @@ module.exports = function (io){
             io.of('/').emit('controllerDone', 'done');
         	});
 
-          setTimeout(callEWS, 60000);
+          setTimeout(callZimbra, 60000);
         })();
       }
 
